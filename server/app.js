@@ -1,4 +1,5 @@
 import express from 'express';
+import { coursesRouter } from './routes/courses.js';
 import { notFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -6,7 +7,7 @@ export const app = express();
 
 app.use(express.json());
 
-// router'lar buraya gelecek
+app.use('/api/courses', coursesRouter);
 
 app.use(notFound);
 app.use(errorHandler);
